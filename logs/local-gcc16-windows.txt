@@ -1,0 +1,11 @@
+# local re-run before publication (author's second environment)
+# date (JST): 2026-12-14 21:25
+# os: Windows 11 (MSYS_NT-10.0-22621 3.6.10-5a1665c8.x86_64)
+# compiler: g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0
+# command: g++ -std=c++17 -O2 check.cpp -o check && ./check
+# source: check.cpp, unmodified from the original draft
+
+oracle placements checked: 9876
+x_deg 60.000000000  W 8.235000000  E 0.180585651
+x_deg 23.117878738  W 8.450041651  E 0.193452146
+x_deg 42.316203465  W 8.398822296  E 0.155237334

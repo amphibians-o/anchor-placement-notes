@@ -134,7 +134,7 @@ which is the same condition $L\ge 2\pi/N$, cannot worsen either criterion (Secti
 $$m a+(m-1)b\le 2\pi-s\le\Omega,$$
 the last step because $s\ge L$. The weighting does not decide which entry sits in the weight-$m$ slot, so rename them to $a$ for that slot and $b$ for the other one. Renaming cannot increase the weighted length, since $m\cdot\min+(m-1)\cdot\max\le m\cdot\text{either}+(m-1)\cdot\text{other}$; the bound above therefore survives the swap, and we may assume $a\le b$ without loss.
 
-In this case $b\le L$. We need $u\ge a$, $v\ge b$, $u\le v$ and $m u+(m-1)v=\Omega$, so that no entry is shrunk and both metrics are nonincreasing (Section 3). Existence follows from the capacity at the cap $C:=\min(L,\pi)$, taken in two cases.
+In this case $b\le L$. Since $s$ is a largest gap, every other gap is below $\pi$: only one cyclic gap can exceed $\pi$. So $b\le\pi$ and the cap $C:=\min(L,\pi)$ satisfies $C\ge b$. We need $u\ge a$, $v\ge b$, $u\le v$ and $m u+(m-1)v=\Omega$, so that no entry is shrunk and both metrics are nonincreasing (Section 3). Existence follows from the capacity at that cap, in two cases.
 
 - If $L\le\pi$ then $C=L$, and
 $$(2m-1)C=(2m-1)L\ \ge\ \Omega\iff L\ \ge\ \frac{\Omega}{2m-1}\iff \Omega\ \le\ 2\pi-\frac{\pi}{m},$$
@@ -147,7 +147,7 @@ In both cases the weighted total runs continuously from its value at $(a,b)$, wh
 $$m(a+b)=m a+(m-1)b+b\le (2\pi-s)+b\le 2\pi,$$
 so $a+b\le T:=2\pi/m\le\pi$. Since $b>L$ and $L>\pi/m=T/2$, we also get $T>L$ and $T\le 2L$. Replace $(a,b)$ by
 $$\bigl(a+b-L,\ L\bigr):$$
-this has the same sum and a smaller spread $|a-b|$, so it is no worse by (i) of Section 3, and each entry is at least the corresponding old one because $b\ge L$ and $a+b-L\ge a$. Then enlarge the first entry to $T-L$; this does not shrink or overflow because $0\le T-L\le L$, and by (ii) of Section 3 it is no worse. The resulting pair satisfies
+this keeps the sum. Here $a\le L$: otherwise $a+b>2L\ge T$, contradicting $a+b\le T$. Then $a\le a+b-L\le L$, so both entries of the new pair lie in $[a,L]$ and the spread $|a-b|$ cannot increase; by (i) of Section 3 the pair is no worse. Then enlarge the first entry from $a+b-L$ to $T-L$, which is an enlargement since $T\ge a+b$; this keeps $0\le T-L\le L$, and by (ii) of Section 3 it is no worse. The resulting pair satisfies
 $$u=T-L\le v=L,\qquad m(T-L)+(m-1)L=mT-L=2\pi-L=\Omega ,$$
 so the budget is met without shrinking any gap.
 

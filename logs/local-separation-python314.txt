@@ -1,0 +1,28 @@
+# local run of the near-degenerate separation case (new in v0.3.1)
+# date (JST): 2026-12-14 23:23
+# os: Windows 11 (MSYS_NT-10.0-22621 3.6.10-5a1665c8.x86_64)
+# runtime: Python 3.14.9 (main, Oct 21 2026, 17:48:58) [MSC v.1944 64 bit (AMD64)]
+# command: python3 check_separation.py   -> exit code 0
+
+# semicircle, four anchors, R=4 h=3 eps=0.30  (near-degenerate case)
+# regression test, not a proof
+
+  K = 0.1406250000   A = 3.0000000000
+  P''(t) > 0 on t>1: min at t=1.5 gives 36.000000
+  W(3/2) = -0.308437500
+  W(2)   = -2.160000000   (equal gaps: infeasible here)
+  t_H = 1.265396   max W = +0.146587123
+  t_R = 1.382300   W(t_R) = +0.000e+00
+  t_E = 1.278695   W(t_E) = +0.144003298
+
+  check W(3/2) < 0            : pass  (-0.308438)
+  check max W > 0             : pass  (+0.146587)
+  check t_H < t_E < t_R       : pass  (1.265396 < 1.278695 < 1.382300)
+
+  errors at the optimum and at the right endpoint
+    analytic : E(t_E) = 2.996172227   E(t_R) = 3.308035676   difference -3.119e-01
+    oracle   : E(t_E) = 2.996172227   E(t_R) = 3.308035653   difference -3.119e-01
+    oracle W at t_E = 0.144003298   analytic W(t_E) = 0.144003298
+  check E(t_E) < E(t_R)       : pass  (oracle comparison)
+
+verdict: all four checks pass

@@ -1,13 +1,13 @@
-# local run of the even-N check (new in v0.3.1; no pre-existing log to compare)
-# date (JST): 2026-12-14 23:00
+# local run of the even-N check (v0.3.1: exits nonzero on any disagreement)
+# date (JST): 2026-12-14 23:23
 # os: Windows 11 (MSYS_NT-10.0-22621 3.6.10-5a1665c8.x86_64)
 # runtime: Python 3.14.9 (main, Oct 21 2026, 17:48:58) [MSC v.1944 64 bit (AMD64)]
-# command: python3 check_even.py
-# source: check_even.py, standard library only, floating point
+# command: python3 check_even.py   -> exit code 0
 
 # even-N check, N=6 (m=3, alpha=1.5), R=4 h=3 eps=0.025
 # analytic = Section 7.2 sign criterion on the reduced interval
 # scan     = direct enumeration of all 20 triples x 8 corners per candidate u
+# gW = G'/P = -W'/P ;  gF = (E^2)' * sqrt(W) / (P*h)
 
 Omega = 282 deg   u in [42.000, 56.400] deg, W>=0 on [42.000, 56.400] deg
   height: analytic endpoint(lo) at 42.0000; scan endpoint(lo) at 42.0000; max W 8.177170868
@@ -50,5 +50,12 @@ sweep 242..298 deg (regular hexagon is not optimal below 300 deg)
    296  W endpoint(lo)/endpoint(lo)  56.000/ 56.000   E endpoint(lo)/endpoint(lo)  56.000/ 56.000  agree
    298  W endpoint(lo)/endpoint(lo)  58.000/ 58.000   E endpoint(lo)/endpoint(lo)  58.000/ 58.000  agree
   widths checked: 29, disagreements: 0
-  max |W_scan - W_reduced| at the scanned height optimum: 1.776e-15
-verdict: the reduction and the direct scan agree on the sampled widths
+  max |W_scan - W_reduced| over all 29 widths: 1.776e-15
+
+verdict: the reduction and the direct scan agree on every sampled width
+
+# abnormal-path check: python3 check_even.py --self-test -> exit code 1 (expected)
+# SELF-TEST: one deliberate disagreement is injected at 270 deg
+   270  W     interior/interior      40.489/ 40.480   E     interior/interior      43.671/ 43.680  MISMATCH
+  widths checked: 29, disagreements: 1
+verdict: injected disagreement was detected (expected for --self-test)

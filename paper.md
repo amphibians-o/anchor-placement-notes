@@ -43,13 +43,24 @@ We have $\epsilon>0$ below. On the feasible domain, both loss criteria worsen if
 
 **Even $N=2k+2$.** There are $2k+1$ gaps. For each adjacent gap pair label its odd-indexed gap $u$ and its even-indexed gap $v$. Give pair $(g_{2j-1},g_{2j})$ weight $(k-j+1)/(k(k+1))$ and pair $(g_{2j},g_{2j+1})$ weight $j/(k(k+1))$, for $j=1,\dots,k$. They sum to one, and the weighted average of $(k+1)u+kv$ is precisely the sum of all gaps. Therefore some pair satisfies $(k+1)u+kv\le\Omega$. This pair cannot outperform the optimum of its single-pair problem with equality, since increasing a gap to use the remaining budget improves the pair. Conversely, alternating $(u,v,u,\dots,v,u)$ realizes any equality pair as every adjacent constraint. This is an exact one-dimensional reduction for each objective, separately. It requires no joint convexity in the two gaps.
 
-**Fixed-sum spread.** Two facts are used repeatedly. At fixed $s=a+b$, both loss terms are monotone in the spread $|a-b|$: $\sin\frac a2\sin\frac b2$ is maximized and $\cot\frac a2\cot\frac b2$ minimized at $a=b$, so $U$ and $V$ are smallest at equality and grow as the pair spreads. Consequently, replacing a pair by a less spread pair of the same sum, or enlarging either entry at fixed sum, never increases $U$ or $V$.
+**Two separate facts about a pair.** They are used repeatedly and are not interchangeable.
+
+*(i) Fixed sum: equalizing never worsens.* At fixed $s=a+b$, $\sin\frac a2\sin\frac b2$ is maximized and $\cot\frac a2\cot\frac b2$ minimized at $a=b$; both loss terms are therefore monotone in the spread $|a-b|$ and smallest at equality. So replacing a pair by a less spread pair **of the same sum** never increases $U$ or $V$.
+
+*(ii) Fixed partner: enlarging one entry never worsens.* With the other entry held fixed, the partial derivatives of Section 2 are negative, so increasing one gap never increases $U$ or $V$.
+
+Statement (ii) says nothing about fixed sums, and statement (i) says nothing about changing a single entry.
 
 ## 4. Sharp separation: four anchors on a semicircle
 
 **Lemma 4.1 (the smaller outer gap carries the worst pair).** Let the four cyclic gaps be $(x,s,y,\pi)$ with $x+s+y=\pi$, and let $0<a,b<\pi$ in the two-gap formulas of Section 2. All four points lie in a semicircle, so the adverse corner of each triple is at its middle anchor (Section 2). The four triples give the four gap pairs
 $$(x,s),\qquad (s,y),\qquad (x+s,y),\qquad (x,s+y).$$
-By the monotonicity signs of Section 2, the loss decreases as either gap grows, so $(x,s)\preceq(x+s,y)$ and $(x,s)\preceq(x,s+y)$ in both criteria. The worst pair is therefore one of $(x,s)$, $(s,y)$, and comparing the two gives
+Each comparison changes exactly one gap and holds the other fixed, so statement (ii) of Section 3 applies directly.
+
+- $(x+s,y)$ against $(s,y)$: the second gap $y$ is shared; the first grows from $s$ to $x+s>x$. The loss is nonincreasing in that gap (ii), so $(s,y)$ is the worse of the two.
+- $(x,s+y)$ against $(x,s)$: the first gap $x$ is shared; the second grows from $s$ to $s+y>s$. The loss is nonincreasing in that gap, so $(x,s)$ is the worse of the two.
+
+Only $(x,s)$ and $(s,y)$ can be worst. They share $s$ and differ in the other entry, and the loss is nonincreasing in that entry, so
 $$\text{worst pair}=(\min(x,y),\,s).$$
 
 **Corollary 4.2 (equal outer gaps).** Fix $s$. By Lemma 4.1 both criteria depend on the design only through $\min(x,y)$, which is largest when $x=y=(\pi-s)/2$. Hence for each objective separately the best four-anchor design on a semicircle has equal outer gaps. No joint optimality of the two objectives is asserted.
@@ -61,12 +72,21 @@ $$P'(t)=\frac{2t^2(2t-3)}{(t-1)^2},\qquad P''(t)=4+\frac{4}{(t-1)^3}>0,$$
 $$W'(t)=-KP'(t)-A,\qquad
 (E^2)'(t)=KP'(t)+\frac{h-\sqrt{W(t)}}{\sqrt{W(t)}}\bigl(KP'(t)+A\bigr)\quad (W(t)>0).$$
 (i) $W'(t)\to+\infty$ as $t\downarrow1$, and $W'(3/2)=-A<0$. Since $W''=-KP''<0$, $W'$ is strictly decreasing and $W$ has exactly one maximizer $t_H\in(1,3/2)$, characterised by $KP'(t_H)=-A$.
-(ii) Assume $\epsilon>0$ and $W(t_H)>0$. Then $(E^2)'(t_H)=-A<0$, and at $t=3/2$, where $P'=0$ and $W'=-A<0$,
-$$(E^2)'\bigl(3/2\bigr)=\frac{h-\sqrt{W(3/2)}}{\sqrt{W(3/2)}}\,A>0$$
-provided $W(3/2)<h^2$, which holds whenever $U+V>\epsilon^2$. On the feasible interval $E^2$ is strictly convex, since $U$ is strictly convex and $W$ is concave with $w\mapsto(h-\sqrt w)^2$ convex and decreasing on $[0,h^2]$. Hence $E$ has exactly one minimizer and
-$$1<t_H<t_E<\tfrac32 .$$
-(iii) Both hypotheses are used. If $\epsilon=0$ then $K=A=0$, $W\equiv h^2$ and the separation disappears. If $\max W=0$ the feasible set may be a single parameter value: the derivative formulas above, which divide by $\sqrt W$, then say nothing, and no strict separation is claimed. If the right feasibility endpoint is reached before $t=3/2$, $(E^2)'\to+\infty$ from the left there, since $W'<0$ at that endpoint, and the same conclusion holds with $t_E$ at that endpoint.
-(iv) The efficient trade-off among all designs (up to placement and reflection on the semicircle) is $[t_H,t_E]$: on this interval the margin strictly decreases while the error strictly decreases, and by Lemma 4.1 and Corollary 4.2 every design outside is weakly dominated by an endpoint.
+(ii) Assume $\epsilon>0$ and $W(t_H)>0$. Then $(E^2)'(t_H)=-A<0$. On the feasible interval $E^2$ is strictly convex, since $U$ is strictly convex and $W$ is concave with $w\mapsto(h-\sqrt w)^2$ convex and decreasing on $[0,h^2]$. The right end of the feasible interval has two possible shapes.
+
+*Case A, $W(3/2)>0$.* At $t=3/2$ we have $P'=0$ and $W'=-A<0$, hence
+$$(E^2)'\bigl(3/2\bigr)=\frac{h-\sqrt{W(3/2)}}{\sqrt{W(3/2)}}\,A>0,$$
+which uses $W(3/2)<h^2$, true whenever $U+V>\epsilon^2$. Strict convexity with a negative derivative at $t_H$ and a positive one at $3/2$ gives $t_H<t_E<3/2$.
+
+*Case B, $W(t_R)=0$ at a right feasible endpoint $t_R\le 3/2$.* There $P'$ and $A$ satisfy $KP'(t_R)+A=-W'(t_R)>0$, since $W'<0$ at that endpoint, while $(h-\sqrt W)/\sqrt W\to+\infty$. So $(E^2)'\to+\infty$ as $t\uparrow t_R$ and the minimizer is not $t_R$: strict convexity with $(E^2)'(t_H)<0$ gives
+$$t_H<t_E<t_R .$$
+The two cases are exclusive; in Case B no value at $3/2$ is used at all.
+
+(iii) Both hypotheses are used. If $\epsilon=0$ then $K=A=0$, $W\equiv h^2$ and the separation disappears. If $\max W=0$ the feasible set may be a single parameter value: the derivative formulas above divide by $\sqrt W$, so they say nothing there, and no strict separation is claimed.
+
+(iv) Pareto statement, in two separate steps.
+- *Non-symmetric designs.* For a layout with unequal outer gaps and fixed middle gap, Lemma 4.1 makes both criteria depend only on $(\min(x,y),s)$; the symmetric counterpart $(\frac{\pi-s}{2},s,\frac{\pi-s}{2})$ has the same $s$ and a weakly larger minimum, so it is at least as good in both criteria (Corollary 4.2). Every non-symmetric design is thus weakly dominated by a symmetric one.
+- *Symmetric designs outside the interval.* On the symmetric family the margin is unimodal with maximizer $t_H$ and the error is strictly convex with minimizer $t_E$. For $t<t_H$ both criteria improve as $t$ increases, and for $t>t_E$ both improve as $t$ decreases, so every symmetric design outside $[t_H,t_E]$ is weakly dominated by whichever endpoint of the interval lies on its side.
 
 ### Regression test (not a proof)
 
@@ -81,6 +101,12 @@ $R=4$, $h=3$, $\epsilon=0.025$. Angles in degrees, lengths in model units. Hypot
 The error optimum reduces $E$ by about 14.04% versus equal spacing in this model. The finite benchmark is not a proof; the proof is above. The checker compares the formula on 9,876 synthetic, generally nonsymmetric four-anchor layouts against direct solution for every retained triple and its eight error vertices, including infeasible cases. It uses floating point, not interval certification. The last two printed digits of the minimiser
 can differ across compilers (observed 42.316203463 versus 42.316203465 degrees) while $W$ and $E$
 agree to the printed precision. Run `g++ -std=c++17 -O2 check.cpp -o check && ./check`.
+
+**Second regression case, near-degenerate.** $R=4$, $h=3$, $\epsilon=0.30$ gives $K=0.140625$, $A=3$,
+$$W(3/2)=-0.308438<0,\qquad \max W=0.146587>0\ \text{ at } t_H=1.265396,$$
+so Case B of Proposition 4.3 (ii) applies: the right feasible endpoint is $t_R=1.382300<3/2$ with $W(t_R)=0$, and $t_E=1.278695$ satisfies $t_H<t_E<t_R$. Compared directly through the corner oracle, the error at the optimum and at the endpoint are
+$$E(t_E)=2.996172\quad\text{against}\quad E(t_R)=3.308036,$$
+so the endpoint is not the minimiser. Our prior estimates ($\max W\approx0.1466$, $t_E\approx1.279$, $t_R\approx1.382$) are consistent with these values; the test asserts the orderings, $W(3/2)<0$, $\max W>0$ and the direct comparison, not a match of rounded constants. Run `python3 check_separation.py`; it exits nonzero if a check fails.
 
 ## 5. Full circle contrast
 
@@ -104,24 +130,32 @@ where the inequality is $N(2\pi-s)\le2\pi(N-1)\iff s\ge 2\pi/N$, which holds bec
 $$g=\frac{\Omega}{N-1}\le L\iff \Omega\le 2\pi\frac{N-1}{N},$$
 which is the same condition $L\ge 2\pi/N$, cannot worsen either criterion (Section 3). The configuration with every internal gap equal to $g$ attains that bound, and $g\le L$ guarantees no adverse wrap pair by Lemma 6.2.
 
-**Lemma 6.4 (even $N=2m\ge4$, case $b\le L$).** Use the weighting of Section 3 with its index $k=m-1$. Some ordered internal pair $(a,b)$, $a\le b$, has weighted length
-$$m a+(m-1)b\le 2\pi-s .$$
-In this case $b\le L$. Padding the pair to equality is possible because the capacity with $u=v=\min(L,\pi)$ is enough:
-$$(2m-1)\min(L,\pi)\ \ge\ (2m-1)L\ \ge\ \Omega\iff \Omega\le 2\pi\frac{2m-1}{2m}=2\pi-\frac{\pi}{m},$$
-which is again $L\ge\pi/m=2\pi/N$; when $L>\pi$ the left side is at least $(2m-1)\pi\ge\Omega$ trivially. So there are $u\le v\le\min(L,\pi)$ with $m u+(m-1)v=\Omega$, and by Section 3 the padding only improves both metrics.
+**Lemma 6.4 (even $N=2m\ge4$, case $b\le L$).** Use the weighting of Section 3 with its index $k=m-1$. Some internal pair has weighted length at most
+$$m a+(m-1)b\le 2\pi-s\le\Omega,$$
+the last step because $s\ge L$. The weighting does not decide which entry sits in the weight-$m$ slot, so rename them to $a$ for that slot and $b$ for the other one. Renaming cannot increase the weighted length, since $m\cdot\min+(m-1)\cdot\max\le m\cdot\text{either}+(m-1)\cdot\text{other}$; the bound above therefore survives the swap, and we may assume $a\le b$ without loss.
 
-**Lemma 6.5 (even $N=2m\ge4$, case $b>L$).** With $b\le s$ and the weighted bound above,
+In this case $b\le L$. We need $u\ge a$, $v\ge b$, $u\le v$ and $m u+(m-1)v=\Omega$, so that no entry is shrunk and both metrics are nonincreasing (Section 3). Existence follows from the capacity at the cap $C:=\min(L,\pi)$, taken in two cases.
+
+- If $L\le\pi$ then $C=L$, and
+$$(2m-1)C=(2m-1)L\ \ge\ \Omega\iff L\ \ge\ \frac{\Omega}{2m-1}\iff \Omega\ \le\ 2\pi-\frac{\pi}{m},$$
+  which is exactly $L\ge\pi/m=2\pi/N$, the standing hypothesis of this regime.
+- If $L>\pi$ then $C=\pi$ and $\Omega=2\pi-L<\pi\le(2m-1)\pi=(2m-1)C$.
+
+In both cases the weighted total runs continuously from its value at $(a,b)$, which is at most $\Omega$, up to $(2m-1)C\ge\Omega$ over the box $\{a\le u\le v\le C\}$, which is connected. So a pair with the required total exists, no entry is shrunk, and by Section 3 both metrics are nonincreasing.
+
+**Lemma 6.5 (even $N=2m\ge4$, case $b>L$).** With $b\le s$ and the weighted bound of Lemma 6.4,
 $$m(a+b)=m a+(m-1)b+b\le (2\pi-s)+b\le 2\pi,$$
-so $a+b\le T:=2\pi/m\le\pi$, and since $b>L$ and $L>\pi/m=T/2$ we also get $T>L$ and $T\le 2L$. Replace $(a,b)$ by
+so $a+b\le T:=2\pi/m\le\pi$. Since $b>L$ and $L>\pi/m=T/2$, we also get $T>L$ and $T\le 2L$. Replace $(a,b)$ by
 $$\bigl(a+b-L,\ L\bigr):$$
-same sum, smaller spread, hence no worse (Section 3); then enlarge the first entry to $T-L$, which is allowed because $0\le T-L\le L$. The resulting pair satisfies
-$$u=T-L\le v=L,\qquad m(T-L)+(m-1)L=mT-L=2\pi-L=\Omega .$$
+this has the same sum and a smaller spread $|a-b|$, so it is no worse by (i) of Section 3, and each entry is at least the corresponding old one because $b\ge L$ and $a+b-L\ge a$. Then enlarge the first entry to $T-L$; this does not shrink or overflow because $0\le T-L\le L$, and by (ii) of Section 3 it is no worse. The resulting pair satisfies
+$$u=T-L\le v=L,\qquad m(T-L)+(m-1)L=mT-L=2\pi-L=\Omega ,$$
+so the budget is met without shrinking any gap.
 
 **Proposition 6.6 (characterisation for each objective).** Conversely, any $u,v$ with $0<u\le v\le L$, $mu+(m-1)v=\Omega$ defines an alternating layout with closing gap $L$; every internal pair is $(u,v)$ up to permutation, and every pair involving the closing gap contains an entry at least as large as an internal one, so by monotonicity the wrap pairs do not worsen the design. The best layout for each objective is therefore found by a constrained scalar optimization on
 $$\max(0,2\pi/m-L)\le u\le\frac{\Omega}{2m-1},\qquad u>0 .$$
 The same-sign corners are evaluated separately (Section 7.1). This theorem does not imply that both objectives have different optima beyond a semicircle, nor that they share one.
 
-**Regression tests (not proofs).** `check_arc.cpp` compares the sorted-neighbour rule against direct triple/eight-corner enumeration across 5,986 layouts, including 3,072 genuinely wider than a semicircle and 567 three-anchor tests, and compares both objectives before and after the proved replacement on 11,972 paired instances. `check_even.py` tests the scalar criterion of Section 7.2 for $N=6$ against a direct scan that solves all 20 triples and all eight corners for every candidate gap. At $R=4$, $h=3$, $\epsilon=0.025$: for an arc of $282^\circ$ the height optimum sits at the left endpoint and the error optimum is interior, at $u=45.51^\circ$; for $288^\circ$ both sit at the left endpoint. Over 29 widths from $242^\circ$ to $298^\circ$ the criterion and the direct scan agree. The scans illustrate the scalar theorem; they do not certify the optimized angles, and they do not test every even-$N$ optimizer. These are geometry tests, not rig performance measurements.
+**Regression tests (not proofs).** `check_arc.cpp` compares the sorted-neighbour rule against direct triple/eight-corner enumeration across 5,986 layouts, including 3,072 genuinely wider than a semicircle and 567 three-anchor tests, and compares both objectives before and after the proved replacement on 11,972 paired instances. `check_even.py` tests the scalar criterion of Section 7.2 for $N=6$ against a direct scan that solves all 20 triples and all eight corners for every candidate gap. At $R=4$, $h=3$, $\epsilon=0.025$: for an arc of $282^\circ$ the height optimum sits at the left endpoint and the error optimum is interior, at $u=45.51^\circ$; for $288^\circ$ both sit at the left endpoint. Over 29 widths from $242^\circ$ to $298^\circ$ the criterion and the direct scan agree, and the largest discrepancy between the reduced value and the scanned value of $W$ is $1.8\times10^{-15}$, aggregated over all 29 widths. The script exits nonzero if any width disagrees, and its `--self-test` flag injects one disagreement and must exit nonzero; both exit codes were checked. The scans illustrate the scalar theorem; they do not certify the optimized angles, and they do not test every even-$N$ optimizer. These are geometry tests, not rig performance measurements.
 
 ## 7. Three anchors, same-sign corners, and the boundary versus interior optimum
 

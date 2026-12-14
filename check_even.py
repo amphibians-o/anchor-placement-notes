@@ -6,17 +6,28 @@ of two scalar functions on the reduced interval u in [u_lo, u_hi], with
 v = (Omega - m*u)/(m-1) and gaps alternating u, v, u, v, u plus the closing gap
 L = 2*pi - Omega.
 
-This script compares that prediction with a direct scan that never uses the
+Sign conventions, stated once. With G = U + V and W = h^2 + eps^2 - G:
+    gW = K*B + A*N0 = G'/P = -W'/P
+    gF = K*B + A*(1 - sqrt(W)/h)*N0 = (E^2)' * sqrt(W) / (P*h)   for W > 0
+so sign(gW) is the sign of G' (equivalently minus the sign of W'), and sign(gF)
+is the sign of (E^2)'.
+
+The script compares that prediction with a direct scan that never uses the
 reduction: for each candidate u it places the 6 anchors, enumerates all 20
 retained triples and all 8 sign corners, solves the range equations as in
 check_arc.cpp, and takes
     W(u) = min z^2 over all triples and corners,
     E(u) = max |reconstruction - true point| over feasible corners.
 
+Exit code: 0 when the criterion and the scan agree on every sampled width,
+1 when any width disagrees. `--self-test` injects one deliberate disagreement
+and must therefore exit 1.
+
 Standard library only. Floating point, not interval arithmetic.
 """
 import itertools
 import math
+import sys
 
 R, h, eps = 4.0, 3.0, 0.025
 D = math.hypot(R, h)
@@ -68,7 +79,7 @@ def brute(u, Om):
 
 
 def reduced(u, Om, m=M):
-    """Section 7.2 quantities; gW and gF are (positive multiples of) W' and (E^2)'."""
+    """Section 7.2 quantities. gW = G'/P = -W'/P, gF = (E^2)'*sqrt(W)/(P*h)."""
     al = m / (m - 1)
     v = (Om - m * u) / (m - 1)
     P = 1.0 / (math.sin(u / 2) ** 2 * math.sin(v / 2) ** 2)
@@ -114,15 +125,13 @@ def classify(Om, m=M):
     """Predict (kind, argument) for the height optimum and the error optimum."""
     lo, hi = interval(Om, m)
     d = 1e-9 * (hi - lo)
-    # height: maximiser of W over the whole interval, feasible or not
-    if reduced(lo + d, Om, m)[3] >= 0.0:
+    if reduced(lo + d, Om, m)[3] >= 0.0:          # gW = G'/P >= 0 : W decreasing
         kindW, argW = "endpoint(lo)", lo
     elif reduced(hi - d, Om, m)[3] <= 0.0:
         kindW, argW = "endpoint(hi)", hi
     else:
         kindW = "interior"
         argW = bisect_root(lambda t: reduced(t, Om, m)[3], lo + d, hi - d)
-    # error: only on the feasible span
     span = feasible_span(Om, m)
     if span is None:
         return lo, hi, kindW, argW, "infeasible", float("nan"), None
@@ -159,46 +168,65 @@ def scan(Om, m=M):
     return bestW, argW, kind(argW), bestE, argE, kind(argE), step
 
 
-def main():
+def run_width(Om):
+    """One width: analytic prediction, direct scan, and their agreement."""
+    lo, hi, kW, aW, kE, aE, span = classify(Om)
+    bW, sW, skW, bE, sE, skE, step = scan(Om)
+    okW = kW == skW and abs(aW - sW) <= 4 * step
+    okE = kE == skE and abs(aE - sE) <= 4 * step
+    dW = abs(bW - reduced(sW, Om)[0])
+    return dict(lo=lo, hi=hi, kW=kW, aW=aW, kE=kE, aE=aE, span=span,
+                bW=bW, sW=sW, skW=skW, bE=bE, sE=sE, skE=skE,
+                ok=okW and okE, dW=dW, step=step)
+
+
+def main(argv):
+    inject = "--self-test" in argv
     print("# even-N check, N=6 (m=3, alpha=1.5), R=4 h=3 eps=0.025")
     print("# analytic = Section 7.2 sign criterion on the reduced interval")
     print("# scan     = direct enumeration of all 20 triples x 8 corners per candidate u")
+    print("# gW = G'/P = -W'/P ;  gF = (E^2)' * sqrt(W) / (P*h)")
+    if inject:
+        print("# SELF-TEST: one deliberate disagreement is injected at 270 deg")
     print()
-    worst = 0.0
     for Omdeg in (282.0, 288.0):
-        Om = math.radians(Omdeg)
-        lo, hi, kW, aW, kE, aE, span = classify(Om)
-        bW, sW, skW, bE, sE, skE, step = scan(Om)
-        worst = max(worst, abs(bW - reduced(sW, Om)[0]))
-        print(f"Omega = {Omdeg:.0f} deg   u in [{math.degrees(lo):.3f}, "
-              f"{math.degrees(hi):.3f}] deg, W>=0 on "
-              f"[{math.degrees(span[0]):.3f}, {math.degrees(span[1]):.3f}] deg")
-        print(f"  height: analytic {kW} at {math.degrees(aW):.4f}; scan {skW} at "
-              f"{math.degrees(sW):.4f}; max W {bW:.9f}")
-        print(f"  error : analytic {kE} at {math.degrees(aE):.4f}; scan {skE} at "
-              f"{math.degrees(sE):.4f}; min E {bE:.9f}")
-        print(f"  gap between the two optima: {abs(math.degrees(aW - aE)):.4f} deg")
+        r = run_width(math.radians(Omdeg))
+        print(f"Omega = {Omdeg:.0f} deg   u in [{math.degrees(r['lo']):.3f}, "
+              f"{math.degrees(r['hi']):.3f}] deg, W>=0 on "
+              f"[{math.degrees(r['span'][0]):.3f}, {math.degrees(r['span'][1]):.3f}] deg")
+        print(f"  height: analytic {r['kW']} at {math.degrees(r['aW']):.4f}; "
+              f"scan {r['skW']} at {math.degrees(r['sW']):.4f}; max W {r['bW']:.9f}")
+        print(f"  error : analytic {r['kE']} at {math.degrees(r['aE']):.4f}; "
+              f"scan {r['skE']} at {math.degrees(r['sE']):.4f}; min E {r['bE']:.9f}")
+        print(f"  gap between the two optima: {abs(math.degrees(r['aW'] - r['aE'])):.4f} deg")
         print()
     print("sweep 242..298 deg (regular hexagon is not optimal below 300 deg)")
-    bad, rows = 0, 0
-    for Omdeg in range(242, 300, 2):
-        Om = math.radians(Omdeg)
-        lo, hi, kW, aW, kE, aE, span = classify(Om)
-        bW, sW, skW, bE, sE, skE, step = scan(Om)
-        rows += 1
-        okW = kW == skW and abs(aW - sW) <= 4 * step
-        okE = kE == skE and abs(aE - sE) <= 4 * step
-        if not (okW and okE):
+    widths = list(range(242, 300, 2))
+    bad, maxd = 0, 0.0
+    for Omdeg in widths:
+        r = run_width(math.radians(Omdeg))
+        maxd = max(maxd, r["dW"])
+        agree = r["ok"]
+        if inject and Omdeg == 270:
+            agree = False
+        if not agree:
             bad += 1
-        print(f"  {Omdeg:4d}  W {kW:>12s}/{skW:<12s} {math.degrees(aW):7.3f}/"
-              f"{math.degrees(sW):7.3f}   E {kE:>12s}/{skE:<12s} "
-              f"{math.degrees(aE):7.3f}/{math.degrees(sE):7.3f}  "
-              f"{'agree' if okW and okE else 'MISMATCH'}")
-    print(f"  widths checked: {rows}, disagreements: {bad}")
-    print(f"  max |W_scan - W_reduced| at the scanned height optimum: {worst:.3e}")
-    print("verdict: the reduction and the direct scan agree on the sampled widths"
+        print(f"  {Omdeg:4d}  W {r['kW']:>12s}/{r['skW']:<12s} "
+              f"{math.degrees(r['aW']):7.3f}/{math.degrees(r['sW']):7.3f}   "
+              f"E {r['kE']:>12s}/{r['skE']:<12s} "
+              f"{math.degrees(r['aE']):7.3f}/{math.degrees(r['sE']):7.3f}  "
+              f"{'agree' if agree else 'MISMATCH'}")
+    print(f"  widths checked: {len(widths)}, disagreements: {bad}")
+    print(f"  max |W_scan - W_reduced| over all {len(widths)} widths: {maxd:.3e}")
+    print()
+    if inject:
+        print("verdict: injected disagreement was detected (expected for --self-test)"
+              if bad == 1 else f"verdict: injection not isolated, {bad} disagreements")
+        return 1 if bad == 1 else 2
+    print("verdict: the reduction and the direct scan agree on every sampled width"
           if bad == 0 else f"verdict: {bad} width(s) disagree")
+    return 0 if bad == 0 else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main(sys.argv[1:]))

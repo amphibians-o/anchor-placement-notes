@@ -1,0 +1,17 @@
+# local re-run of the attached exact check (author's second environment)
+# date (JST): 2026-12-14 21:34
+# os: Windows 11 (MSYS_NT-10.0-22621 3.6.10-5a1665c8.x86_64)
+# runtime: Python 3.14.9 (main, Oct 21 2026, 17:48:58) [MSC v.1944 64 bit (AMD64)]
+# command: python3 exact_check.py
+# source: exact_check.py, unmodified from the attached v0.3 files
+# note: standard library only (fractions); output is exact rational arithmetic
+
+square eps=0: W_min=9 (9.000000000)
+square eps=1999999999997/3000000000000: W_min=67999999999979/4000000000000000000000000 (0.000000000)
+square eps=2/3: W_min=0 (0.000000000)
+square eps=2000000000003/3000000000000: W_min=-68000000000021/4000000000000000000000000 (-0.000000000)
+square boundary exact E^2=106/9
+semicircle left: W_min=26649/15625 (1.705536000)
+semicircle right: W_min=27982673/17015625 (1.644528073)
+distinct error optimum certified: 5/4 < t_E < 73/55
+non-equilateral triangle: same-sign corner W=0 and E^2=9; mixed W>=2295/4096

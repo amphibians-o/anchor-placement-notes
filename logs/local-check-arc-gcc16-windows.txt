@@ -1,0 +1,15 @@
+# local re-run of the attached check (author's second environment)
+# date (JST): 2026-12-14 21:34
+# os: Windows 11 (MSYS_NT-10.0-22621 3.6.10-5a1665c8.x86_64)
+# compiler: g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0
+# command: g++ -std=c++17 -O2 -Wall -Wextra -pedantic check_arc.cpp -o check_arc && ./check_arc
+# source: check_arc.cpp, unmodified from the attached v0.3 files
+
+layouts 5986, genuinely beyond a semicircle 3072, N=3 567, feasible 936
+Constructive dominance comparisons using the direct oracle: 11972
+arc 179.00000000 deg, best W 8.43733617 at outer gap 24.03715504, best E 0.15714875 at outer gap 42.09055460 (grid for short arcs)
+arc 180.00000000 deg, best W 8.45004165 at outer gap 23.11552254, best E 0.15523733 at outer gap 42.31368908 (grid for short arcs)
+arc 210.00000000 deg, best W 8.73500000 at outer gap 30.00000000, best E 0.11093966 at outer gap 49.43600000 (grid for short arcs)
+arc 269.00000000 deg, best W 8.74671756 at outer gap 89.00000000, best E 0.07559739 at outer gap 89.00000000 (grid for short arcs)
+arc 270.00000000 deg, best W 8.74671875 at outer gap 90.00000000, best E 0.07558940 at outer gap 90.00000000 (grid for short arcs)
+arc 271.00000000 deg, best W 8.74671875 at outer gap 90.00000000, best E 0.07558940 at outer gap 90.00000000 (grid for short arcs)

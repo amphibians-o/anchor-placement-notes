@@ -141,7 +141,9 @@ $$(2m-1)C=(2m-1)L\ \ge\ \Omega\iff L\ \ge\ \frac{\Omega}{2m-1}\iff \Omega\ \le\ 
   which is exactly $L\ge\pi/m=2\pi/N$, the standing hypothesis of this regime.
 - If $L>\pi$ then $C=\pi$ and $\Omega=2\pi-L<\pi\le(2m-1)\pi=(2m-1)C$.
 
-In both cases the weighted total runs continuously from its value at $(a,b)$, which is at most $\Omega$, up to $(2m-1)C\ge\Omega$ over the box $\{a\le u\le v\le C\}$, which is connected. So a pair with the required total exists, no entry is shrunk, and by Section 3 both metrics are nonincreasing.
+In both cases, interpolate along the segment from $(a,b)$ to $(C,C)$:
+$$u(t)=a+t(C-a),\qquad v(t)=b+t(C-b),\qquad t\in[0,1].$$
+Every constraint is preserved on this segment. $u(t)\ge a$ and $v(t)\ge b$ hold because $C\ge a$ and $C\ge b$; and $u(t)\le v(t)$ holds for all $t$ because $a\le b$ implies $C-a\ge C-b$. At $t=1$ the pair is $(C,C)$, with weighted total $(2m-1)C\ge\Omega$, while at $t=0$ the total is at most $\Omega$. The total is linear in $t$, hence continuous, so some $t^\ast\in[0,1]$ gives $m u(t^\ast)+(m-1)v(t^\ast)=\Omega$. Along the segment neither entry ever decreases, so by (ii) of Section 3 both metrics are nonincreasing.
 
 **Lemma 6.5 (even $N=2m\ge4$, case $b>L$).** With $b\le s$ and the weighted bound of Lemma 6.4,
 $$m(a+b)=m a+(m-1)b+b\le (2\pi-s)+b\le 2\pi,$$
@@ -149,7 +151,7 @@ so $a+b\le T:=2\pi/m\le\pi$. Since $b>L$ and $L>\pi/m=T/2$, we also get $T>L$ an
 $$\bigl(a+b-L,\ L\bigr):$$
 this keeps the sum. Here $a\le L$: otherwise $a+b>2L\ge T$, contradicting $a+b\le T$. Then $a\le a+b-L\le L$, so both entries of the new pair lie in $[a,L]$ and the spread $|a-b|$ cannot increase; by (i) of Section 3 the pair is no worse. Then enlarge the first entry from $a+b-L$ to $T-L$, which is an enlargement since $T\ge a+b$; this keeps $0\le T-L\le L$, and by (ii) of Section 3 it is no worse. The resulting pair satisfies
 $$u=T-L\le v=L,\qquad m(T-L)+(m-1)L=mT-L=2\pi-L=\Omega ,$$
-so the budget is met without shrinking any gap.
+so the budget is met. Note that this step does **not** keep every entry: $b$ is reduced to $L$. The justification is the fixed-sum fact (i), not monotonicity in each entry; the later enlargement to $T-L$ is the only place where (ii) is used. What is claimed is that neither metric is worsened, not that no gap shrinks.
 
 **Proposition 6.6 (characterisation for each objective).** Conversely, any $u,v$ with $0<u\le v\le L$, $mu+(m-1)v=\Omega$ defines an alternating layout with closing gap $L$; every internal pair is $(u,v)$ up to permutation, and every pair involving the closing gap contains an entry at least as large as an internal one, so by monotonicity the wrap pairs do not worsen the design. The best layout for each objective is therefore found by a constrained scalar optimization on
 $$\max(0,2\pi/m-L)\le u\le\frac{\Omega}{2m-1},\qquad u>0 .$$
@@ -182,6 +184,8 @@ For $R=4,h=3,\epsilon=1$ on a regular triangle, the worst height squared is zero
 **Scope of the N=3 case.** When the candidate set is exactly three anchors, no neighbour exists to substitute, so Lemma 6.1 does not apply and the same-sign corner is one of the two corner types that remain. Neither the semicircle corollary nor the cyclic reduction may be imported into this case.
 
 ### 7.2 Even $N$: derivative tests on the reduced interval
+
+The criterion below is used only on the constrained interval that Section 6 produces, and only outside the regular-polygon regime. Two boundaries of that statement are worth naming. If the regular polygon fits, $L\le2\pi/N$, Section 5 already gives simultaneous optimality and no derivative test is needed. If the lower end of the interval is $0$, the interval is open there: $u=0$ is neither a candidate design nor a point at which the criterion is evaluated, and the endpoint case is read as a limit from the interior.
 
 For $N=2m\ge4$, let $\alpha=m/(m-1)$, $v=(\Omega-mu)/(m-1)$, $P=\csc^2(u/2)\csc^2(v/2)$, $C=\cot(u/2)\cot(v/2)$. On the reduced interval $u\le v$ and $u+v\le\pi$. Thus $U=KP$ and $V=AC$. Define
 $$B=P'/P=-\cot(u/2)+\alpha\cot(v/2),\qquad N_0=C'/P=(\alpha\sin u-\sin v)/4.$$

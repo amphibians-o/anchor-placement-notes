@@ -78,7 +78,9 @@ $R=4$, $h=3$, $\epsilon=0.025$. Angles in degrees, lengths in model units. Hypot
 | maximize $W$ | 23.117879 | 8.450042 | 0.193452 |
 | minimize $E$ | 42.316203 | 8.398822 | 0.155237 |
 
-The error optimum reduces $E$ by about 14.04% versus equal spacing in this model. The finite benchmark is not a proof; the proof is above. The checker compares the formula on 9,876 synthetic, generally nonsymmetric four-anchor layouts against direct solution for every retained triple and its eight error vertices, including infeasible cases. It uses floating point, not interval certification. Run `g++ -std=c++17 -O2 check.cpp -o check && ./check`.
+The error optimum reduces $E$ by about 14.04% versus equal spacing in this model. The finite benchmark is not a proof; the proof is above. The checker compares the formula on 9,876 synthetic, generally nonsymmetric four-anchor layouts against direct solution for every retained triple and its eight error vertices, including infeasible cases. It uses floating point, not interval certification. The last two printed digits of the minimiser
+can differ across compilers (observed 42.316203463 versus 42.316203465 degrees) while $W$ and $E$
+agree to the printed precision. Run `g++ -std=c++17 -O2 check.cpp -o check && ./check`.
 
 ## 5. Full circle contrast
 

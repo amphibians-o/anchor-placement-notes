@@ -19,7 +19,9 @@ constructive dominance tested against the direct oracle. Cases close to zero are
 separately by exact rational regression. check_arc.cpp takes the top 53 bits of each
 generator output, not a library-dependent uniform-real distribution. The older check.cpp
 uses the standard distribution: its acceptance counts may vary by implementation.
-Floating point, especially long double, may vary by platform.
+Floating point, especially long double, may vary by platform: the minimiser printed by
+check.cpp can differ in its last two digits across compilers (observed 42.316203463 versus
+42.316203465 degrees), while W and E agree to the printed precision.
 
 exact_check.py: rational oracle (Python fractions, standard library only) for the boundary
 fixtures. Exact, but only for those fixtures.

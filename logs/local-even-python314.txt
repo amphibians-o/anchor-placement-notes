@@ -1,0 +1,54 @@
+# local run of the even-N check (new in v0.3.1; no pre-existing log to compare)
+# date (JST): 2026-12-14 23:00
+# os: Windows 11 (MSYS_NT-10.0-22621 3.6.10-5a1665c8.x86_64)
+# runtime: Python 3.14.9 (main, Oct 21 2026, 17:48:58) [MSC v.1944 64 bit (AMD64)]
+# command: python3 check_even.py
+# source: check_even.py, standard library only, floating point
+
+# even-N check, N=6 (m=3, alpha=1.5), R=4 h=3 eps=0.025
+# analytic = Section 7.2 sign criterion on the reduced interval
+# scan     = direct enumeration of all 20 triples x 8 corners per candidate u
+
+Omega = 282 deg   u in [42.000, 56.400] deg, W>=0 on [42.000, 56.400] deg
+  height: analytic endpoint(lo) at 42.0000; scan endpoint(lo) at 42.0000; max W 8.177170868
+  error : analytic interior at 45.5120; scan interior at 45.5160; min E 0.196230462
+  gap between the two optima: 3.5120 deg
+
+Omega = 288 deg   u in [48.000, 57.600] deg, W>=0 on [48.000, 57.600] deg
+  height: analytic endpoint(lo) at 48.0000; scan endpoint(lo) at 48.0000; max W 8.210688068
+  error : analytic endpoint(lo) at 48.0000; scan endpoint(lo) at 48.0000; min E 0.187603204
+  gap between the two optima: 0.0000 deg
+
+sweep 242..298 deg (regular hexagon is not optimal below 300 deg)
+   242  W     interior/interior      37.511/ 37.496   E     interior/interior      39.344/ 39.352  agree
+   244  W     interior/interior      37.747/ 37.749   E     interior/interior      39.654/ 39.653  agree
+   246  W     interior/interior      37.980/ 37.968   E     interior/interior      39.965/ 39.948  agree
+   248  W     interior/interior      38.210/ 38.195   E     interior/interior      40.275/ 40.275  agree
+   250  W     interior/interior      38.437/ 38.433   E     interior/interior      40.585/ 40.600  agree
+   252  W     interior/interior      38.660/ 38.656   E     interior/interior      40.895/ 40.896  agree
+   254  W     interior/interior      38.880/ 38.871   E     interior/interior      41.204/ 41.201  agree
+   256  W     interior/interior      39.096/ 39.085   E     interior/interior      41.513/ 41.520  agree
+   258  W     interior/interior      39.308/ 39.308   E     interior/interior      41.822/ 41.828  agree
+   260  W     interior/interior      39.516/ 39.520   E     interior/interior      42.131/ 42.133  agree
+   262  W     interior/interior      39.719/ 39.708   E     interior/interior      42.439/ 42.444  agree
+   264  W     interior/interior      39.919/ 39.912   E     interior/interior      42.747/ 42.744  agree
+   266  W     interior/interior      40.114/ 40.121   E     interior/interior      43.055/ 43.045  agree
+   268  W     interior/interior      40.304/ 40.309   E     interior/interior      43.363/ 43.360  agree
+   270  W     interior/interior      40.489/ 40.480   E     interior/interior      43.671/ 43.680  agree
+   272  W     interior/interior      40.669/ 40.661   E     interior/interior      43.978/ 43.984  agree
+   274  W     interior/interior      40.843/ 40.847   E     interior/interior      44.285/ 44.279  agree
+   276  W     interior/interior      41.012/ 41.008   E     interior/interior      44.592/ 44.592  agree
+   278  W     interior/interior      41.175/ 41.183   E     interior/interior      44.899/ 44.893  agree
+   280  W     interior/interior      41.332/ 41.333   E     interior/interior      45.206/ 45.200  agree
+   282  W endpoint(lo)/endpoint(lo)  42.000/ 42.000   E     interior/interior      45.512/ 45.516  agree
+   284  W endpoint(lo)/endpoint(lo)  44.000/ 44.000   E     interior/interior      45.818/ 45.813  agree
+   286  W endpoint(lo)/endpoint(lo)  46.000/ 46.000   E     interior/interior      46.124/ 46.121  agree
+   288  W endpoint(lo)/endpoint(lo)  48.000/ 48.000   E endpoint(lo)/endpoint(lo)  48.000/ 48.000  agree
+   290  W endpoint(lo)/endpoint(lo)  50.000/ 50.000   E endpoint(lo)/endpoint(lo)  50.000/ 50.000  agree
+   292  W endpoint(lo)/endpoint(lo)  52.000/ 52.000   E endpoint(lo)/endpoint(lo)  52.000/ 52.000  agree
+   294  W endpoint(lo)/endpoint(lo)  54.000/ 54.000   E endpoint(lo)/endpoint(lo)  54.000/ 54.000  agree
+   296  W endpoint(lo)/endpoint(lo)  56.000/ 56.000   E endpoint(lo)/endpoint(lo)  56.000/ 56.000  agree
+   298  W endpoint(lo)/endpoint(lo)  58.000/ 58.000   E endpoint(lo)/endpoint(lo)  58.000/ 58.000  agree
+  widths checked: 29, disagreements: 0
+  max |W_scan - W_reduced| at the scanned height optimum: 1.776e-15
+verdict: the reduction and the direct scan agree on the sampled widths
